@@ -27,11 +27,18 @@
 
   function source() {
     const clean = s => s.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60);
+    const asked = new URLSearchParams(location.search), link = clean(asked.get('from') || asked.get('utm_source') || '');
+    if (link) { // a link you shared, such as /instagram. The address is tidied, so passing it on does not count as Instagram again
+      write(sessionStorage, 'dk_source', link);
+      ['from', 'utm_source'].forEach(k => asked.delete(k));
+      try { history.replaceState(history.state, '', location.pathname + (String(asked) && '?' + asked) + location.hash); } catch { /* ignore */ }
+      return link;
+    }
     const saved = read(sessionStorage, 'dk_source');
     if (saved) return saved;
-    let s = clean(new URLSearchParams(location.search).get('from') || new URLSearchParams(location.search).get('utm_source') || '');
-    if (!s && document.referrer) {
-      try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) s = clean(h.replace(/^(www|m|l|lm)\./, '')); } catch { /* ignore */ }
+    let s = '';
+    if (document.referrer) {
+      try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) s = (/(?:^|\.)(instagram|tiktok|facebook|whatsapp|google)\./.exec(h) || [])[1] || clean(h.replace(/^(www|m|l|lm)\./, '')); } catch { /* ignore */ }
     }
     s = s || 'direct';
     write(sessionStorage, 'dk_source', s);

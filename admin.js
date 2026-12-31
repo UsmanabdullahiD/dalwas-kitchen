@@ -112,6 +112,7 @@
   const cash = o => o.total ? naira(o.total) : 'Price not set';
   function ago(t) { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? plural(Math.floor(m / 60), 'hour') + ' ago' : plural(Math.floor(m / 1440), 'day') + ' ago'; }
   function weekday(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+  const from = s => ({ direct: 'Direct or unknown', instagram: 'Instagram', tiktok: 'TikTok', whatsapp: 'WhatsApp', facebook: 'Facebook', google: 'Google' })[s] || s;
   function chat(phone, text) { el('a', { href: 'https://wa.me/' + phone + (text ? '?text=' + encodeURIComponent(text) : ''), target: '_blank', rel: 'noopener noreferrer' }).click(); }
   const paidText = o => `Hello ${first(o) || 'there'}, Dalwa's Kitchen here. We have received your payment${o.total ? ' of ' + naira(o.total) : ''} for order ${o.code} (${foods(o)}). Thank you!`;
   const thanks = c => `Hello ${first(c) || 'there'}, Dalwa's Kitchen here. You have ordered from us ${c.orders} times. Thank you for being one of our regulars! We have a little something for you on your next order.`;
@@ -391,10 +392,10 @@
     bars('stay-bars', t.visits ? [['Under 10 seconds', d.stay.under10], ['10 to 30 seconds', d.stay.to30], ['30 to 60 seconds', d.stay.to60], ['1 to 3 minutes', d.stay.to180], ['Over 3 minutes', d.stay.over180]] : [], t.visits);
     const hour = h => (h % 12 || 12) + (h < 12 ? 'am' : 'pm');
     columns('hours', d.hours.map((n, h) => [hour(h), n]), 'visit', ['12am', '6am', '12pm', '6pm', '11pm']);
-    bars('sources', d.sources.map(x => [x.name === 'direct' ? 'Direct or unknown' : x.name, x.visits]), t.visits);
+    bars('sources', d.sources.map(x => [from(x.name), x.visits]), t.visits);
     bars('devices', d.devices.map(x => [x.name[0].toUpperCase() + x.name.slice(1), x.visits]), t.visits);
     table('dishes', ['Dish', '#Opened', '#Added', '#Ordered', '#Opened then added'], d.dishes.map(x => [dish(x.id), num(x.views), num(x.adds), num(x.ordered), x.views ? pct(Math.min(x.adds, x.views), x.views) : '']), 'No dishes opened yet.');
-    table('recent', ['Time', '#Stayed', 'Visitor', 'Device', 'From', '#Dishes opened', 'Got as far as'], d.recent.map(v => [when(v.started_at), time(v.active_seconds), v.returning_visitor ? 'Returning' : 'New', v.device, v.source, v.dishes,
+    table('recent', ['Time', '#Stayed', 'Visitor', 'Device', 'From', '#Dishes opened', 'Got as far as'], d.recent.map(v => [when(v.started_at), time(v.active_seconds), v.returning_visitor ? 'Returning' : 'New', v.device, from(v.source), v.dishes,
       v.bought ? 'Bought' : v.ordered ? 'Sent to WhatsApp' : v.checkout ? 'Opened checkout' : v.added ? 'Added food' : v.dishes ? 'Looked at food' : v.active_seconds < 10 ? 'Left quickly' : 'Browsed']), 'No visits in this period.');
   }
 
@@ -409,7 +410,7 @@
       funnel: { visited: v, viewed: k(.62), added: k(.3), checkout: k(.19), ordered: o, bought },
       dishes: ids.map((id, i) => ({ id, views: k(.31 - i * .035), adds: k(.13 - i * .015), ordered: Math.round(o * (.6 - i * .07)) })),
       hours: [2, 1, 0, 0, 0, 1, 3, 6, 9, 11, 14, 22, 31, 28, 19, 15, 17, 24, 33, 38, 30, 19, 10, 5],
-      sources: [['instagram', .41], ['direct', .27], ['whatsapp', .2], ['google.com', .12]].map(([name, x]) => ({ name, visits: k(x) })), devices: [['phone', .86], ['computer', .11], ['tablet', .03]].map(([name, x]) => ({ name, visits: k(x) })),
+      sources: [['instagram', .41], ['direct', .27], ['whatsapp', .2], ['tiktok', .12]].map(([name, x]) => ({ name, visits: k(x) })), devices: [['phone', .86], ['computer', .11], ['tablet', .03]].map(([name, x]) => ({ name, visits: k(x) })),
       recent: [[212, 4, 1, 1, 1], [6, 0, 0, 0, 0], [74, 3, 1, 0, 0], [31, 1, 0, 0, 0]].map(([s, x, a, c, r], i) => ({ started_at: new Date(now - i * 13 * 6e4).toISOString(), active_seconds: s, device: 'phone', source: i % 2 ? 'direct' : 'instagram', returning_visitor: i === 0, dishes: x, added: !!a, checkout: !!c, ordered: !!r, bought: false })) };
   }
   let sampleInfo = { open: true, notice: '', dishes: [] };
