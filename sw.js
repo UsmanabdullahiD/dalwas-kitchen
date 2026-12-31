@@ -1,5 +1,5 @@
 // Lets the site open with a poor connection. Always tries the internet first, so updates show straight away.
-const CACHE = 'dalwa-v12';
+const CACHE = 'dalwa-v13';
 const CORE = ['./', 'styles.css', 'config.js', 'menu.js', 'live.js', 'track.js', 'start.js', 'motion.js', 'order.js', 'sauce.js', 'app.js', 'assets/logo.svg', 'photos/bowl.webp', 'photos/load-7.webp', 'assets/doodles.svg', 'assets/doodles-light.svg', 'assets/squiggle.svg', 'assets/skyline.svg', 'assets/street.svg', 'assets/fonts/shrikhand-latin.woff2', 'assets/fonts/montserrat-latin.woff2', 'assets/fonts/montserrat-latin-ext.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

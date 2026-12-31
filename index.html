@@ -5,15 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Dalwa's Kitchen | Loaded awara in Kano</title>
-<meta name="description" content="Loaded awara, shawarma, corn dogs, samosas and iced lattes in Kano. Made to order every weekend. Order straight on WhatsApp.">
+<title>Dalwa's Kitchen, Kano | Loaded awara, shawarma and more</title>
+<meta name="description" content="Dalwa's Kitchen in Kano makes loaded awara, shawarma, corn dogs, samosas and iced lattes, fresh every weekend. See the menu and order on WhatsApp.">
 <meta name="theme-color" content="#e9d3ae">
+<link rel="canonical" href="https://dalwaskitchen.com.ng/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dalwa's Kitchen">
+<meta property="og:url" content="https://dalwaskitchen.com.ng/">
 <meta property="og:title" content="Dalwa's Kitchen, Kano">
 <meta property="og:description" content="Loaded awara, made to order every weekend. Order on WhatsApp.">
 <meta property="og:image" content="https://dalwaskitchen.com.ng/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dalwaskitchen.com.ng/#website","url":"https://dalwaskitchen.com.ng/","name":"Dalwa's Kitchen","alternateName":["Dalwas Kitchen","Dalwa Kitchen","dalwaskitchen.com.ng"],"publisher":{"@id":"https://dalwaskitchen.com.ng/#restaurant"}},{"@type":"Restaurant","@id":"https://dalwaskitchen.com.ng/#restaurant","name":"Dalwa's Kitchen","alternateName":["Dalwas Kitchen","Dalwa Kitchen"],"slogan":"A taste of perfection","url":"https://dalwaskitchen.com.ng/","logo":"https://dalwaskitchen.com.ng/assets/icon-512.png","image":["https://dalwaskitchen.com.ng/assets/share.jpg","https://dalwaskitchen.com.ng/photos/bowl.webp"],"telephone":"+2349113033762","currenciesAccepted":"NGN","servesCuisine":["Nigerian","Hausa","Fast food"],"address":{"@type":"PostalAddress","streetAddress":"Naibawa, titin Danhassan","addressLocality":"Kano","addressRegion":"Kano State","addressCountry":"NG"},"sameAs":["https://www.instagram.com/dalwaskitchen/","https://www.tiktok.com/@dalwaskitchen"],"hasMenu":{"@type":"Menu","name":"Dalwa's Kitchen menu","url":"https://dalwaskitchen.com.ng/#menu","hasMenuSection":[{"@type":"MenuSection","name":"Food","hasMenuItem":[{"@type":"MenuItem","name":"Loaded awara","description":"Crispy, spicy sauced awara topped with beef and sausages, then our signature sauces and creams."},{"@type":"MenuItem","name":"Awara with hot and spicy sauce","description":"Crispy fried awara with a cup of bold pepper sauce, fresh cabbage and a dry pepper mix."},{"@type":"MenuItem","name":"Shawarma","description":"Juicy fillings, wrapped and toasted, with or without sausage."},{"@type":"MenuItem","name":"Corn dogs","description":"Crispy, cheesy and golden, on a stick."},{"@type":"MenuItem","name":"Samosa with dip","description":"Crispy outside, delicious inside. Served with dip."}]},{"@type":"MenuSection","name":"Drinks","hasMenuItem":[{"@type":"MenuItem","name":"Iced latte with cream","description":"Creamy iced latte topped with whipped cream and a chocolate drizzle."},{"@type":"MenuItem","name":"Iced latte, no cream","description":"Smooth espresso over ice, in a bottle."},{"@type":"MenuItem","name":"Zobo, ginger and tamarind drinks","description":"Natural and refreshing."}]}]}}]}</script>
 <script src="start.js"></script>
 <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +47,7 @@
     <div class="hero-copy">
       <p class="sign" id="sign" role="status" hidden><span class="sign-board"><b id="sign-word"></b></span><span id="sign-say"></span></p>
       <h1 lang="ha"><span>Awara</span> <span>ta samu</span> <span>upgrade</span></h1>
-      <p>Crispy awara loaded with beef, sausages and our signature sauces. Made to order in Kano, every weekend.</p>
+      <p>Dalwa's Kitchen loads crispy awara with beef, sausages and our signature sauces. Made to order in Kano, every weekend.</p>
       <div class="hero-actions">
         <button class="btn sun" id="hero-order" type="button">Order loaded awara</button>
         <a class="btn line" href="#menu">See menu</a>
@@ -67,7 +73,7 @@
       </div>
       <p class="shut-note" id="menu-shut" hidden></p>
       <ul class="dishes" id="dishes"></ul>
-      <noscript><p>Please turn on JavaScript to see the menu and order.</p></noscript>
+      <noscript><p>Please turn on JavaScript to order. We make loaded awara, awara with hot and spicy sauce, shawarma, corn dogs, samosa with dip, iced lattes, and zobo, ginger and tamarind drinks.</p></noscript>
     </div>
   </section>
 
@@ -162,7 +168,7 @@
 
   <section class="visit" id="visit">
     <div class="wrap">
-      <h2>Find us in Kano</h2>
+      <h2>Find Dalwa's Kitchen in Kano</h2>
       <dl id="visit-info"></dl>
       <button class="btn wa" id="chat" type="button">Chat with us on WhatsApp</button>
     </div>
