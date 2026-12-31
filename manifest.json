@@ -1,0 +1,15 @@
+{
+  "name": "Dalwa's Kitchen",
+  "short_name": "Dalwa's",
+  "description": "Loaded awara in Kano. Order on WhatsApp.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9d3ae",
+  "theme_color": "#e9d3ae",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

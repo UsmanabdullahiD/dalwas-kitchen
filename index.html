@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-shop>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dalwa's Kitchen | Loaded awara in Kano</title>
+<meta name="description" content="Loaded awara, shawarma, corn dogs, samosas and iced lattes in Kano. Made to order every weekend. Order straight on WhatsApp.">
+<meta name="theme-color" content="#e9d3ae">
+<meta property="og:title" content="Dalwa's Kitchen, Kano">
+<meta property="og:description" content="Loaded awara, made to order every weekend. Order on WhatsApp.">
+<meta property="og:image" content="https://usmanabdullahid.github.io/dalwas-kitchen/assets/share.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="start.js"></script>
+<link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="intro" aria-hidden="true"><img src="assets/logo.svg" alt="" width="480" height="480"></div>
+<a class="skip" href="#menu">Skip to menu</a>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="Dalwa's Kitchen, home"><img src="assets/logo.svg" alt="" width="84" height="84"></a>
+  <nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#kitchen">Kitchen</a>
+    <a href="#how">How to order</a>
+    <a href="#visit">Find us</a>
+  </nav>
+  <button class="tray-btn" id="open-tray" type="button" aria-haspopup="dialog">
+    <svg class="bag-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 8h16l-1.300 13.500H5.300Z"/><path class="grip" fill="none" stroke="currentColor" stroke-width="2.200" d="M8 9V6.500a4 4 0 0 1 8 0V9"/></svg>My order <b id="tray-count">0</b>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="sign" id="sign" role="status" hidden><span class="sign-board"><b id="sign-word"></b></span><span id="sign-say"></span></p>
+      <h1 lang="ha"><span>Awara</span> <span>ta samu</span> <span>upgrade</span></h1>
+      <p>Crispy awara loaded with beef, sausages and our signature sauces. Made to order in Kano, every weekend.</p>
+      <div class="hero-actions">
+        <button class="btn sun" id="hero-order" type="button">Order loaded awara</button>
+        <a class="btn line" href="#menu">See menu</a>
+      </div>
+    </div>
+    <div class="hero-bowl">
+      <button id="bowl" type="button" aria-label="Spin the bowl"><img src="photos/bowl.webp" alt="A bowl of loaded awara covered in cream and ketchup" width="1040" height="1040" draggable="false" fetchpriority="high"></button>
+      <button class="burst" id="hero-price" type="button"></button>
+      <span class="hint-pill" id="bowl-hint" aria-hidden="true">Spin me, tap me</span>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2>What are you having?</h2>
+        <div class="tabs" id="tabs" role="group" aria-label="Show">
+          <button type="button" data-show="all" aria-pressed="true">Everything</button>
+          <button type="button" data-show="food" aria-pressed="false">Food</button>
+          <button type="button" data-show="drink" aria-pressed="false">Drinks</button>
+          <button type="button" id="surprise" class="pick">Pick for me</button>
+        </div>
+      </div>
+      <p class="shut-note" id="menu-shut" hidden></p>
+      <ul class="dishes" id="dishes"></ul>
+      <noscript><p>Please turn on JavaScript to see the menu and order.</p></noscript>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+  <section class="build" id="build" data-step="0">
+    <div class="build-pin">
+      <canvas id="pour" aria-hidden="true"></canvas>
+      <div class="build-stage" id="stage" data-n="0">
+        <img id="stage-bowl" src="photos/load-0.webp" alt="The bowl you are loading" width="840" height="840" loading="lazy">
+        <img class="sticker" id="sticker" src="assets/logo.svg" alt="" width="480" height="480" loading="lazy">
+      </div>
+      <div class="build-copy">
+        <h2>Load it yourself</h2>
+        <p>Tap to drop everything in.</p>
+        <ol id="steps">
+          <li><button type="button"><span class="ing"><img src="photos/bits/stick.webp" alt="" width="60" height="60" loading="lazy"></span><span class="ing-name">Spicy awara</span></button></li>
+          <li><button type="button"><span class="ing"><img src="photos/bits/beef.webp" alt="" width="60" height="60" loading="lazy"></span><span class="ing-name">Minced beef</span></button></li>
+          <li><button type="button"><span class="ing"><img src="photos/bits/sausage.webp" alt="" width="60" height="60" loading="lazy"></span><span class="ing-name">Sausages</span></button></li>
+          <li><button type="button"><span class="ing"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="b1" d="M18.500 3h3l3 9h2v4c3 3 3.500 7 3.500 11v8q0 3-3 3H13q-3 0-3-3v-8c0-4 .5-8 3.500-11v-4h2z"/><path class="lbl" d="M12 23h16v9H12z"/></svg></span><span class="ing-name">Signature sauce</span></button></li>
+          <li><button type="button"><span class="ing"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="b2" d="M18.500 3h3l3 9h2v4c3 3 3.500 7 3.500 11v8q0 3-3 3H13q-3 0-3-3v-8c0-4 .5-8 3.500-11v-4h2z"/><path class="lbl" d="M12 23h16v9H12z"/></svg></span><span class="ing-name">Cream</span></button></li>
+          <li><button type="button"><span class="ing"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="b3" d="M18.500 3h3l3 9h2v4c3 3 3.500 7 3.500 11v8q0 3-3 3H13q-3 0-3-3v-8c0-4 .5-8 3.500-11v-4h2z"/><path class="lbl" d="M12 23h16v9H12z"/></svg></span><span class="ing-name">Ketchup</span></button></li>
+          <li><button type="button"><span class="ing"><img src="photos/bits/parsley.webp" alt="" width="60" height="60" loading="lazy"></span><span class="ing-name">Fresh parsley</span></button></li>
+        </ol>
+        <div class="build-go">
+          <button class="btn sun" id="load-next" type="button">Add spicy awara</button>
+          <button class="btn line" id="load-all" type="button">Load it all</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kitchen" id="kitchen">
+    <div class="wrap">
+      <h2>Straight from our kitchen</h2>
+      <p>Our own food, filmed while we make it. See more on <a href="https://www.instagram.com/dalwaskitchen/" target="_blank" rel="noopener noreferrer">Instagram</a> and <a href="https://www.tiktok.com/@dalwaskitchen" target="_blank" rel="noopener noreferrer">TikTok</a>.</p>
+    </div>
+    <div class="strip" tabindex="0" role="group" aria-label="Videos and photos of our food">
+      <button class="clip" type="button" aria-label="Loading a bowl, video. Play or pause"><video src="clips/loading.mp4" poster="clips/loading.webp" width="432" height="630" muted loop playsinline preload="none"></video><span>Loading a bowl</span></button>
+      <img src="photos/fresh-bowl.webp" alt="A bowl of loaded awara in daylight" width="850" height="1240" loading="lazy">
+      <button class="clip" type="button" aria-label="Corn dogs, dipped and fried, video. Play or pause"><video src="clips/corn-dogs.mp4" poster="clips/corn-dogs.webp" width="432" height="630" muted loop playsinline preload="none"></video><span>Corn dogs, dipped and fried</span></button>
+      <img src="photos/coffee-close.webp" alt="Iced coffee with whipped cream, caramel and a cookie" width="850" height="1240" loading="lazy">
+      <button class="clip" type="button" aria-label="Awara tossed in sauce, video. Play or pause"><video src="clips/sauce.mp4" poster="clips/sauce.webp" width="432" height="630" muted loop playsinline preload="none"></video><span>Awara tossed in sauce</span></button>
+      <img src="photos/hot-sauce.webp" alt="A cup of hot and spicy sauce, fresh from the pan" width="850" height="1240" loading="lazy">
+      <button class="clip" type="button" aria-label="Samosas, video. Play or pause"><video src="clips/samosas.mp4" poster="clips/samosas.webp" width="432" height="630" muted loop playsinline preload="none"></video><span>Samosas</span></button>
+      <img src="photos/crispy-awara.webp" alt="Two packs of crispy awara with parsley" width="850" height="1240" loading="lazy">
+      <img src="photos/fresh-prep.webp" alt="Sliced sausages, onions and fresh pepper before cooking" width="850" height="1240" loading="lazy">
+    </div>
+  </section>
+
+  <section class="game" id="play">
+    <div class="wrap">
+      <h2>Load your bowl</h2>
+      <p>Move the empty bowl and catch the food to fill it. Dodge the pepper. You have 20 seconds.</p>
+      <div class="arena" id="arena">
+        <canvas id="game" tabindex="0" role="img" aria-label="Catch game. Move the bowl with your finger, mouse or arrow keys."></canvas>
+        <b class="score" id="game-score" aria-hidden="true">0</b>
+        <div class="game-menu">
+          <p id="game-say" role="status">Ready?</p>
+          <button class="btn sun" id="game-go" type="button">Play</button>
+          <button class="btn line" id="game-order" type="button" hidden>Order the real thing</button>
+          <p id="game-best"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="said" id="said">
+    <div class="wrap">
+      <h2>What customers text us</h2>
+      <ul id="said-list">
+        <li>Everything was good and sweet</li>
+        <li lang="ha">Gaskiya yayi dadi sosaiiiiii</li>
+        <li>It was very nice and juicy&nbsp;&#x1F60B;</li>
+        <li>The samosa tastes good Wlh</li>
+        <li>Thank u it was really delicious I enjoyed it very well</li>
+        <li>Today&rsquo;s awara tastes delicious</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Order in three steps</h2>
+      <ol>
+        <li><svg class="art a1" viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><g class="hop"><circle cx="42" cy="26" r="8" fill="#c98a4b"/><path fill="#c65a4a" d="m58 8 14 5-6 16-14-5Z"/><circle cx="82" cy="24" r="6" fill="#8f9a5b"/></g><path fill="#e9d3ae" d="M18 40h84q-3 38-34 38H52Q21 78 18 40Z"/><path fill="#fbf5ea" d="M14 34h92v9H14Z"/></svg><h3>Choose your food</h3><p>Pick what you want, how many, and how much pepper.</p></li>
+        <li><svg class="art a2" viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><path fill="#e9d3ae" d="M22 6h76q10 0 10 10v34q0 10-10 10H52L34 78V60H22q-10 0-10-10V16Q12 6 22 6Z"/><g class="dots" fill="#6b1a1d"><circle cx="40" cy="33" r="6"/><circle cx="60" cy="33" r="6"/><circle cx="80" cy="33" r="6"/></g></svg><h3>Send it on WhatsApp</h3><p>Your order is typed out for you, so all you do is press send.</p></li>
+        <li><svg class="art a3" viewBox="0 0 120 84" width="120" height="84" aria-hidden="true"><rect x="8" y="18" width="84" height="52" rx="8" fill="#e9d3ae"/><circle cx="50" cy="44" r="15" fill="#6b1a1d"/><path d="M44 52V36l12 16V36M41 42h18M41 47h18" fill="none" stroke="#e9d3ae" stroke-width="2.400"/><g class="ok"><circle cx="94" cy="24" r="17" fill="#0b7a4b"/><path d="m86 24 6 6 10-11" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h3>Pay to confirm</h3><p>We reply with how to pay. Your payment confirms the order.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <h2>Find us in Kano</h2>
+      <dl id="visit-info"></dl>
+      <button class="btn wa" id="chat" type="button">Chat with us on WhatsApp</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="assets/logo.svg" alt="Dalwa's Kitchen, a taste of perfection" width="230" height="230" loading="lazy">
+      <nav aria-label="More">
+        <a href="#menu">Menu</a>
+        <a href="#build">Load a bowl</a>
+        <a href="#play">Play</a>
+        <a href="#visit">Find us</a>
+        <a href="https://www.instagram.com/dalwaskitchen/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@dalwaskitchen" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </nav>
+    </div>
+    <p class="privacy">We count visits and which dishes people look at, to improve the menu. When you order, we keep your name, number and what you ordered, so we can confirm it and thank our regulars. Your address goes only to WhatsApp.
+      <button type="button" class="link" id="privacy"></button></p>
+  </div>
+</footer>
+
+<button class="bar" id="bar" type="button" hidden><span id="bar-count"></span><span>View order</span><span id="bar-total"></span></button>
+
+<template id="bag-art"><div class="bag">
+  <svg class="bag-back" viewBox="0 0 200 240"><path fill="#b08a59" d="M16 70 30 50h140l14 20v60H16Z"/><path fill="#8a683f" d="M30 50h140l-6 20H36Z"/></svg>
+  <div class="bag-in"></div>
+  <svg class="bag-front" viewBox="0 0 200 240"><path fill="#d9bd90" d="M16 70h168l-7 166H23Z"/><path fill="#c9a975" d="m16 70 26 0-5 166H23ZM184 70h-26l5 166h14Z"/><path class="fold" fill="#c49f69" d="M16 70h168l-2 38H18Z"/><image class="seal-in" href="assets/logo.svg" x="52" y="118" width="96" height="96"/></svg>
+</div></template>
+
+<dialog class="sheet" id="dish" aria-labelledby="dish-name">
+  <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+  <div class="dish-plate" id="dish-plate"></div>
+  <h2 id="dish-name"></h2>
+  <p id="dish-about"></p>
+  <fieldset id="kinds" hidden><legend>Choose yours</legend><div class="kinds" id="kinds-list"></div></fieldset>
+  <fieldset id="pepper"><legend>Pepper</legend>
+    <div class="seg heat-bar">
+      <label><input type="radio" name="pepper" value="No pepper"><span><i class="none"></i>None</span></label>
+      <label><input type="radio" name="pepper" value="Mild" checked><span><i><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#f03127" d="M4 8c2 9 11 13 17 8-7 1-11-3-13-8-1-2-4-2-4 0Z"/><path fill="none" stroke="#46a04a" stroke-width="2" stroke-linecap="round" d="M6 6.5Q5.5 3.5 8 2.5"/></svg></i>Mild</span></label>
+      <label><input type="radio" name="pepper" value="Hot"><span><i><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#f03127" d="M4 8c2 9 11 13 17 8-7 1-11-3-13-8-1-2-4-2-4 0Z"/><path fill="none" stroke="#46a04a" stroke-width="2" stroke-linecap="round" d="M6 6.5Q5.5 3.5 8 2.5"/></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#f03127" d="M4 8c2 9 11 13 17 8-7 1-11-3-13-8-1-2-4-2-4 0Z"/><path fill="none" stroke="#46a04a" stroke-width="2" stroke-linecap="round" d="M6 6.5Q5.5 3.5 8 2.5"/></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#f03127" d="M4 8c2 9 11 13 17 8-7 1-11-3-13-8-1-2-4-2-4 0Z"/><path fill="none" stroke="#46a04a" stroke-width="2" stroke-linecap="round" d="M6 6.5Q5.5 3.5 8 2.5"/></svg></i>Hot</span></label>
+    </div>
+    <p id="heat" role="status"></p>
+  </fieldset>
+  <fieldset id="extras"><legend>Extras</legend><div id="extras-list"></div></fieldset>
+  <div class="buy">
+    <div class="qty"><button type="button" id="less" aria-label="One less">&minus;</button><output id="qty">1</output><button type="button" id="more" aria-label="One more">+</button></div>
+    <button class="btn" type="button" id="add"></button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="order" aria-labelledby="order-title">
+  <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+  <div id="order-edit">
+    <div class="order-head"><div class="bag-top" id="bag-top" aria-hidden="true"></div><h2 id="order-title">Your order</h2></div>
+    <p id="order-empty">Nothing here yet. Add something from the menu to start.</p>
+    <ul class="lines" id="lines"></ul>
+    <form id="checkout">
+      <p class="total"><span>Total</span><strong id="total"></strong></p>
+      <div class="seg way-bar">
+        <label><input type="radio" name="way" value="delivery" checked><span><svg viewBox="0 0 40 26" width="40" height="26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="20" r="4"/><circle cx="32" cy="20" r="4"/><path d="M12 20h11l4-6-3-10h-4M4 14h13"/></g><path fill="currentColor" d="M3 2h11v9H3Z"/></svg>Delivery</span></label>
+        <label><input type="radio" name="way" value="pickup"><span><svg viewBox="0 0 40 26" width="40" height="26" aria-hidden="true"><path fill="currentColor" d="M7 2h26l3 8q-3 4-6.500 0-3 4-6.500 0-3 4-6.500 0-3 4-6.500 0-3 4-6.500 0Z"/><path fill="none" stroke="currentColor" stroke-width="2.600" d="M8 13v11h24V13M22 24v-7h5v7"/></svg>Pickup</span></label>
+      </div>
+      <div class="trip"><div class="scene trip-scene" id="trip" aria-hidden="true"><i class="day-sun"></i><i class="far"></i><i class="near"></i><i class="tar"></i><svg class="shop" viewBox="0 0 130 116" width="130" height="116"><path fill="#fbf5ea" d="M14 40h102v76H14Z"/><path fill="#ffe3a3" d="M22 62h40v26H22Z"/><path d="M42 62v26M22 75h40" stroke="#6b1a1d" stroke-width="2.500"/><path fill="#4b0f13" d="M74 60h30v56H74Z"/><path class="door" fill="#a9713b" d="M74 60h30v56H74Z"/><path fill="#6b1a1d" d="M12 24h106l4 9H8Z"/><path fill="#6b1a1d" d="M8 32h19v14q-9.500 11-19 0Z"/><path fill="#fbf5ea" d="M27 32h19v14q-9.500 11-19 0Z"/><path fill="#6b1a1d" d="M46 32h19v14q-9.500 11-19 0Z"/><path fill="#fbf5ea" d="M65 32h19v14q-9.500 11-19 0Z"/><path fill="#6b1a1d" d="M84 32h19v14q-9.500 11-19 0Z"/><path fill="#fbf5ea" d="M103 32h19v14q-9.500 11-19 0Z"/><image href="assets/logo.svg" x="46" y="0" width="38" height="38"/></svg><svg class="home" viewBox="0 0 110 116" width="110" height="116"><path fill="#cf9f6a" d="M8 116V52l5-14 5 14h27l5-14 5 14h27l5-14 5 14h5v64Z"/><path fill="#6b1a1d" d="M8 60h89v4H8Z"/><path fill="#4b0f13" d="M58 80q0-10 12-10t12 10v36H58Z"/><path class="lit" fill="#4b0f13" d="M22 74h22v20H22Z"/><path d="M33 74v20M22 84h22" stroke="#cf9f6a" stroke-width="2.500"/><g class="pin"><path fill="#6b1a1d" d="M52 34q-13-14-13-21a13 13 0 0 1 26 0q0 7-13 21Z"/><circle cx="52" cy="13" r="5" fill="#e9d3ae"/></g></svg><svg class="walker" viewBox="0 0 60 104" width="60" height="104"><path class="leg" d="M27 74v24h7" fill="none" stroke="#2a1310" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="leg two" d="M33 74v24h7" fill="none" stroke="#2a1310" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path fill="#c98a4b" d="M22 34h16q8 22 8 46H14q0-24 8-46Z"/><path d="M36 42q8 8 4 20" fill="none" stroke="#b27437" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="20" r="11" fill="#6b4028"/><path fill="#6b1a1d" d="M18 17q0-13 12-13t12 13Z"/><g class="got"><path fill="#d9bd90" d="M32 60h18v22H32Z"/><path d="M36 60q0-7 5-7t5 7" fill="none" stroke="#6b1a1d" stroke-width="2"/><circle cx="41" cy="71" r="5" fill="#6b1a1d"/></g></svg><svg class="rider" viewBox="0 0 150 116" width="150" height="116"><g class="puff" fill="#fff"><circle cx="4" cy="100" r="5"/><circle cx="-6" cy="96" r="7"/><circle cx="-18" cy="98" r="5"/></g><g class="wheel"><circle cx="30" cy="100" r="14" fill="#2a1310"/><circle cx="30" cy="100" r="7.500" fill="#e9d3ae"/><path d="M23 100h14M30 93v14" stroke="#2a1310" stroke-width="2"/></g><g class="wheel"><circle cx="119" cy="100" r="14" fill="#2a1310"/><circle cx="119" cy="100" r="7.500" fill="#e9d3ae"/><path d="M112 100h14M119 93v14" stroke="#2a1310" stroke-width="2"/></g><g class="bob"><path fill="#6b1a1d" d="M10 95Q8 66 34 64h35l8 21h20l5-15-9-31 9-3 11 35-2 9q23 1 23 15h-9q-6-8-16-5l-6 5H47q-3-11-17-11T14 95Z"/><path fill="#2a1310" d="M29 57h38q5 0 4 7H27q-2-7 2-7Z"/><path d="m98 38-9-9" stroke="#2a1310" stroke-width="5" stroke-linecap="round"/><circle cx="105" cy="45" r="5" fill="#ffe3a3"/><path d="M51 53 78 60l3 25" fill="none" stroke="#2a1310" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 88h11" stroke="#5a3a28" stroke-width="7" stroke-linecap="round"/><path d="m52 51 8-19" stroke="#c98a4b" stroke-width="18" stroke-linecap="round"/><path d="m62 32 12 13 15-14" fill="none" stroke="#b27437" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="30" r="4" fill="#6b4028"/><circle cx="68" cy="14" r="9.500" fill="#6b4028"/><path fill="#6b1a1d" d="M56 17Q55 2 68 2q12 0 12 11h-8q-3 0-3 4v3q-8 3-13-3Z"/><path class="scarf" fill="#e9d3ae" d="M58 24q-12-4-20 3 9 6 20 3Z"/><g class="box"><path fill="#2a1310" d="M12 55h26v6H12Z"/><rect x="2" y="13" width="42" height="42" rx="6" fill="#fbf5ea" stroke="#6b1a1d" stroke-width="3"/><image href="assets/logo.svg" x="6" y="17" width="34" height="34"/></g></g></svg></div><p id="trip-say" role="status"></p></div>
+      <fieldset id="days"><legend>Which day?</legend><div class="seg" id="day-list"></div></fieldset>
+      <label class="field">Your name<input id="c-name" autocomplete="name" maxlength="60" required></label>
+      <label class="field">Your WhatsApp number<input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="0803 123 4567" required></label>
+      <label class="field" id="c-address-field">Delivery address<input id="c-address" autocomplete="street-address" maxlength="160" required></label>
+      <label class="field">Note <span class="opt">(optional)</span><input id="c-note" maxlength="200"></label>
+      <p class="hint" id="kept" hidden>We filled in your details from last time. <button type="button" class="link" id="forget">Forget me on this phone</button></p>
+      <p class="hint" id="fee">Delivery cost is confirmed on WhatsApp.</p>
+      <p class="hint warn" id="no-number" hidden>Test mode: no WhatsApp number is set yet, so WhatsApp will ask who to send this to.</p>
+      <p class="shut-note" id="order-shut" hidden></p>
+      <button class="btn wa" type="submit" id="send"><svg class="chat-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.300A10 10 0 1 0 12 2Z"/><path fill="none" stroke="var(--wa)" stroke-width="2" stroke-linecap="round" d="M8 10h8M8 14h5"/></svg><span>Order on WhatsApp</span></button>
+    </form>
+  </div>
+  <div id="order-sent" hidden>
+    <h2 tabindex="-1" id="sent-title">One more tap</h2>
+    <div class="chat" id="chat-show" aria-hidden="true">
+      <div class="chat-top"><img src="assets/logo.svg" alt="" width="36" height="36"><b>Dalwa's Kitchen</b></div>
+      <div class="chat-body"><p class="bubble" id="bubble"></p></div>
+      <div class="chat-foot"><span>Your order is typed out</span><i class="send"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M3 20 22 12 3 4v6l12 2-12 2Z"/></svg></i></div>
+    </div>
+    <p>WhatsApp should be open with your order typed out. <strong>Press send there</strong> so we get it.</p>
+    <p>Your order code is <b id="sent-code"></b></p>
+    <button class="btn wa" type="button" id="again">Open WhatsApp again</button>
+    <button class="btn line" type="button" id="done">I've sent it, clear my order</button>
+    <button class="link" type="button" id="back">Change my order</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="menu.js"></script>
+<script src="live.js"></script>
+<script src="track.js"></script>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="sauce.js"></script>
+<script src="order.js"></script>
+</body>
+</html>
